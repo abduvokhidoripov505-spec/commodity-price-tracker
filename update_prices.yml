@@ -1,0 +1,46 @@
+name: Daily commodity price update
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # 06:00 UTC = 11:00 in Tashkent
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - uses: browser-actions/setup-chrome@v1
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Scrape prices
+        id: scrape
+        continue-on-error: true
+        run: python scraper.py
+
+      # Commit even when one instrument fails, so its error record is not lost.
+      - name: Commit price history
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.csv
+          git diff --cached --quiet || git commit -m "Update commodity prices"
+          git push
+
+      - name: Mark workflow failed if scraping failed
+        if: steps.scrape.outcome == 'failure'
+        run: exit 1
