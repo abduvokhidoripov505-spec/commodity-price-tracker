@@ -1,0 +1,7 @@
+fetched_at,symbol,price,currency,unit,source_url,status,error
+2026-12-25T11:56:35+00:00,ALUMINIUM,2602.9,USD,USD per tonne,https://www.investing.com/commodities/aluminum,success,
+2026-12-25T11:57:19+00:00,PVC,4809.0,USD,CNY per tonne,https://www.investing.com/commodities/pvc-com-futures,success,
+2026-12-26T10:09:06+00:00,ALUMINIUM,,USD,USD per tonne,https://www.investing.com/commodities/aluminum,error,"Не удалось найти цену в ожидаемых элементах страницы. Проверьте URL, CAPTCHA и актуальные CSS-селекторы Investing.com."
+2026-12-26T10:09:12+00:00,PVC,4809.0,USD,CNY per tonne,https://www.investing.com/commodities/pvc-com-futures,success,
+2026-12-26T10:33:45+00:00,ALUMINIUM,2602.9,USD,USD per tonne,https://www.investing.com/commodities/aluminum,success,
+2026-12-26T10:34:25+00:00,PVC,,CNY,CNY per tonne,https://www.investing.com/commodities/pvc-com-futures,error,"Не удалось найти цену в ожидаемых элементах страницы. Проверьте URL, CAPTCHA и актуальные CSS-селекторы Investing.com."
